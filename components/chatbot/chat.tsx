@@ -11,6 +11,11 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Alert, AlertDescription } from "../ui/alert";
 
+const isDebug = process.env.NEXT_PUBLIC_DEBUG === "true";
+const BASE_API_URL = isDebug
+  ? process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+  : process.env.NEXT_PUBLIC_PROD_API_URL;
+
 interface Message {
   text: string;
   sender: "user" | "bot";
@@ -23,7 +28,6 @@ const Chat: React.FC = () => {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isPageLoading, setIsPageLoading] = useState(true);
-
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -73,15 +77,17 @@ const Chat: React.FC = () => {
       chatHistory.push({ role: "user", content: input });
       localStorage.setItem("chatHistory", JSON.stringify(chatHistory));
 
-      const response = await fetch("/api/openai", {
+      const response = await fetch(`${BASE_API_URL}/api/chat/`, {
         method: "POST",
-        body: JSON.stringify({ history: chatHistory }),
         headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ history: chatHistory }),
       });
 
       if (response.status === 429) {
         const remaining = response.headers.get("X-RateLimit-Remaining");
         const reset = response.headers.get("X-RateLimit-Reset");
+
+        console.log(remaining, reset);
         // const data = await response.json();
         if (remaining !== null && reset !== null) {
           // const displayTime = formatResetTime(parseInt(reset));
@@ -199,6 +205,7 @@ const Chat: React.FC = () => {
               aria-label="Send message"
               className="bg-blue-500 w-8 h-8 p-0 sm:w-10 sm:h-10  rounded-full flex items-center justify-center cursor-pointer"
               onClick={handleSendMessage}
+              disabled={isLoading}
             >
               <ArrowUp className="w-5 h-5" />
             </Button>
