@@ -188,7 +188,8 @@ const Chat: React.FC = () => {
             onKeyDown={handleKeyDown}
             placeholder="Book an appointment or inquire about services."
             rows={2}
-            value={input}
+            value={isLoading ? "" : input}
+            disabled={isLoading}
           />
 
           <div
@@ -199,6 +200,7 @@ const Chat: React.FC = () => {
               aria-label="Send message"
               className="bg-blue-500 w-8 h-8 p-0 sm:w-10 sm:h-10  rounded-full flex items-center justify-center cursor-pointer"
               onClick={handleSendMessage}
+              disabled={isLoading}
             >
               <ArrowUp className="w-5 h-5" />
             </Button>
