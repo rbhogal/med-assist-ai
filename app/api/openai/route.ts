@@ -5,6 +5,22 @@ import config from "@/config";
 import { FaqSystemPrompt } from "@/lib/faq";
 import { ratelimit } from "@/lib/rate-limiter";
 
+/**
+ * POST /api/openai
+ *
+ * ! Deprecated Route
+ *
+ * This API route has been migrated to the Django backend.
+ *
+ * New endpoint:
+ *    /api/chat/                → https://med-assist-ai-backend.onrender.com/api/chat/
+ *    /api/calendar/available   → https://med-assist-ai-backend.onrender.com/api/calendar/available-slots/
+ *    /api/calendar/create      → https://med-assist-ai-backend.onrender.com/api/calendar/create/
+ *
+ * This file remains for historical reference and should not be used in production.
+ *
+ */
+
 interface Message {
   role: "user" | "assistant" | "system";
   content: string;

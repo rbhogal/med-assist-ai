@@ -6,7 +6,20 @@ import { generateAvailableSlots } from "@/lib/google/utils";
  * GET /api/available-slots
  * Returns all available 30-minute time slots between now and 4 (28 days) weeks out,
  * grouped by date and respecting the clinic's working hours.
+ *
+ * ! Deprecated Route
+ *
+ * This API route has been migrated to the Django backend.
+ *
+ * New endpoint:
+ *    /api/chat/                → https://med-assist-ai-backend.onrender.com/api/chat/
+ *    /api/calendar/available   → https://med-assist-ai-backend.onrender.com/api/calendar/available-slots/
+ *    /api/calendar/create      → https://med-assist-ai-backend.onrender.com/api/calendar/create/
+ *
+ * This file remains for historical reference and should not be used in production.
+ *
  */
+
 export async function GET() {
   try {
     const timezone = "America/Los_Angeles";
