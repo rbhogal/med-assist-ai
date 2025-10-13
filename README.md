@@ -9,6 +9,9 @@ An AI-powered medical assistant chatbot and appointment scheduler. It helps answ
 ### Try Demo: 
 https://med-assist-ai.vercel.app/
 
+### Django Backend Repo
+https://github.com/rbhogal/med-assist-ai-backend
+
 ## ✨ Demo Features
 
 - **ChatGPT-4.1** powered chatbot answering FAQs (via OpenAI API)
