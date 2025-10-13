@@ -9,12 +9,8 @@ import ChatbotLoadingReply from "./chatbot-loading-reply";
 import { Textarea } from "@/components/chatbot/textarea";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { BASE_API_URL } from "@/lib/config";
 import { Alert, AlertDescription } from "../ui/alert";
-
-const isDebug = process.env.NEXT_PUBLIC_DEBUG === "true";
-const BASE_API_URL = isDebug
-  ? process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
-  : process.env.NEXT_PUBLIC_PROD_API_URL;
 
 interface Message {
   text: string;

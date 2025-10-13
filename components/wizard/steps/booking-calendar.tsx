@@ -11,6 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 import { BookingFormData, TimeSlot } from "@/types/booking";
 
+import { BASE_API_URL } from "@/lib/config";
+
 type BookingCalendarProps = {
   form: UseFormReturn<BookingFormData>;
 };
@@ -21,6 +23,7 @@ const BookingCalendar = ({ form }: BookingCalendarProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const [fetchError, setFetchError] = useState(false);
   const [slots, setSlots] = useState<TimeSlot[]>([]);
+
   const enabledDates = slots.map(({ date }) => {
     const [year, month, day] = date.split("-").map(Number);
     return new Date(year, month - 1, day); // monthIndex is 0‑based
@@ -32,14 +35,19 @@ const BookingCalendar = ({ form }: BookingCalendarProps) => {
     const slotDay = new Date(y, m - 1, d); // local midnight of that date
     return slotDay.toDateString() === selectedDate.toDateString();
   });
+
   useEffect(() => {
     const fetchAvailableSlots = async () => {
       setIsLoading(true);
 
       try {
-        const resp = await fetch("/api/calendar/available-slots");
+        const resp = await fetch(
+          `${BASE_API_URL}/api/calendar/available-slots/`
+        );
+
         if (!resp.ok) throw new Error("Failed to fetch available slots");
         const data = await resp.json();
+
         setSlots(data);
         setFetchError(false); // reset error if successful
       } catch (err) {

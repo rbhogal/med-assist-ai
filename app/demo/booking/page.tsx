@@ -19,6 +19,7 @@ import {
   FormData,
 } from "@/types/booking";
 import { WizardHandle } from "@/types/wizard";
+import { BASE_API_URL } from "@/lib/config";
 
 export default function Booking() {
   const wizardRef = useRef<WizardHandle>(null);
@@ -64,7 +65,7 @@ export default function Booking() {
     const { start, end } = slotDate;
 
     try {
-      const resp = await fetch("/api/calendar/create", {
+      const resp = await fetch(`${BASE_API_URL}/api/calendar/create/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -86,7 +87,9 @@ export default function Booking() {
       wizardRef.current?.goNext();
     } catch (err) {
       console.log("Error booking:", err);
-      alert("Something went wrong trying too book appointment. Try again.");
+      alert(
+        "Something went wrong trying to book an appointment. Please try again."
+      );
     }
   };
 
