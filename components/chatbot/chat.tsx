@@ -79,6 +79,8 @@ const Chat: React.FC = () => {
         body: JSON.stringify({ history: chatHistory }),
       });
 
+      console.log({ response });
+
       if (response.status === 429) {
         const remaining = response.headers.get("X-RateLimit-Remaining");
         const reset = response.headers.get("X-RateLimit-Reset");
