@@ -32,6 +32,7 @@ const Chat: React.FC = () => {
     setIsPageLoading(false);
   }, []);
 
+  // testing
   useEffect(() => {
     localStorage.setItem("chatMessages", JSON.stringify(messages));
   }, [messages]);
@@ -68,7 +69,7 @@ const Chat: React.FC = () => {
 
       // TODO: Temporarily store chat history in localStorage for demo purposes. Replace with backend storage later.
       const chatHistory = JSON.parse(
-        localStorage.getItem("chatHistory") || "[]"
+        localStorage.getItem("chatHistory") || "[]",
       );
       chatHistory.push({ role: "user", content: input });
       localStorage.setItem("chatHistory", JSON.stringify(chatHistory));
