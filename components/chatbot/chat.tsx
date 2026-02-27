@@ -32,6 +32,8 @@ const Chat: React.FC = () => {
     setIsPageLoading(false);
   }, []);
 
+  // test
+
   useEffect(() => {
     localStorage.setItem("chatMessages", JSON.stringify(messages));
   }, [messages]);
